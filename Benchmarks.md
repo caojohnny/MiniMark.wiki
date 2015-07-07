@@ -434,7 +434,13 @@ Basically, I've described the implementation and features, as well as drawbacks 
 
 If I wanted you to take anything away from this post, there are a few of them:
 
-* 
+* Benchmarking is hard. Making benchmark test harnesses is even harder
+* Never record the benchmark inside the loop. Measure the loop total time and divide by iterations
+* Don't omit the system information
+* Test on multiple platforms
+* Don't add rounded numbers
+* `nanoTime` takes time
+* Dodging the JIT is difficult
 
 And for me personally:
 
