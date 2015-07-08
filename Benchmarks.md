@@ -377,6 +377,8 @@ The main iteration loop - this is all of the guts of the benchmark in one place.
 
 All the loop does is increment the reps (this was remnant from an older version, when the reps weren't recalculated every time the time check loop ended. There is also a safeguard against running it too many times, however, in the event that the method can't complete in the nanoTime accuracy, and there can only be one iteration left, you might get stuck in the loop. Then, the time is measured using the `measure` method. Assign an outside variable to the iterations completed, and calculated the next round of iterations.
 
+Additionally, this was unintentionally made to avoid JIT compilation effect scope. By reducing the number of iterations made while straight timing (ie loop broken into small sections), if the JIT runs on one particular set of iterations, the rest will be unaffected. Similarly, because the entry point is through a single method that is executed many times, JIT compilation on the main loop will most likely not affect the benchmark results.
+
 The outside iterations is appended to the count of iterations done, and the time is added to the total. The teardown is run and the loop continues.
 
 ### StatefulOp
